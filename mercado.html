@@ -1,198 +1,591 @@
- 
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><img src="logo-caixeta.jpeg"
-alt="Caixeta Impressão 3D"
-style="width:180px;max-width:80%;border-radius:12px;display:block;margin:0 auto 20px;">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#041b3d">
 <title>Caixeta 3D | Radar de Mercado</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f0f5fc;color:#142e50;font-family:system-ui,sans-serif}
-header{background:linear-gradient(135deg,#071d4d,#1765b2);color:white;text-align:center;padding:24px 16px}
-#logo{width:190px;max-width:75%;border-radius:12px}
-h1{font-size:25px;margin:12px 0 5px}
-header p{font-size:13px;color:#bce5ff}
-main{max-width:1000px;margin:auto;padding:14px}
-nav{display:flex;gap:8px;margin-bottom:18px}
-nav a{flex:1;padding:13px;text-align:center;text-decoration:none;border-radius:12px;background:white;color:#125a97;font-weight:bold;font-size:13px}
-nav a.active{background:#126bb2;color:white}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.metric{background:white;border-radius:14px;padding:16px;border:1px solid #d6e5f4}
-.metric strong{display:block;font-size:24px;color:#126bb2}
-.metric span{font-size:12px;color:#63788f}
-h2{font-size:20px;margin-top:24px}
-.notice{background:#e2edfa;padding:12px;border-radius:10px;font-size:12px}
-input,select{width:100%;padding:12px;border:1px solid #cedbea;background:white;border-radius:10px;font-size:15px;margin:5px 0;color:#142e50}
-.products{display:grid;gap:12px;margin-top:14px}
-.product{background:white;border:1px solid #dce7f2;border-radius:15px;overflow:hidden;display:flex;gap:12px;padding:12px}
-.photo{width:105px;min-width:105px;height:120px;object-fit:cover;background:#eaf2fb;border-radius:10px}
-.placeholder{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#687e96}
-.info{flex:1;min-width:0}
-.info h3{font-size:16px;margin:5px 0}
-.info p{font-size:12px;margin:5px 0}
-.tag{font-size:10px;font-weight:bold;color:#1765b2}
-.profit{color:#178044;font-weight:bold}
-.source{font-size:12px;color:#126bb2;display:inline-block;margin-top:7px}
-footer{text-align:center;color:#73879d;font-size:12px;padding:28px 0}
-@media(min-width:750px){.products{grid-template-columns:1fr 1fr}}
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top right,
+    #104c91, transparent 40%),
+    #041b3d;
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: 24px 20px 45px;
+  background: radial-gradient(
+    ellipse at center,
+    #193453,
+    #041b3d 75%
+  );
+}
+
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 150%;
+  height: 190px;
+  border-radius: 50%;
+  border: 2px solid #32d6ff;
+  box-shadow: 0 0 25px #008cff,
+              0 0 60px #0066ff;
+  pointer-events: none;
+}
+
+header::before {
+  top: -160px;
+  left: -30%;
+  transform: rotate(-20deg);
+}
+
+header::after {
+  bottom: -160px;
+  left: -25%;
+  transform: rotate(8deg);
+}
+
+#logo {
+  display: block;
+  width: 245px;
+  max-width: 80%;
+  height: auto;
+  margin: 12px auto 20px;
+  border: none;
+  background: transparent;
+  mix-blend-mode: lighten;
+}
+
+.marca {
+  color: #72dcff;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+h1 {
+  font-size: clamp(26px,6vw,36px);
+  margin: 15px 0 8px;
+}
+
+header p {
+  font-size: 15px;
+  color: #bce5ff;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 16px;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+nav a {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 8px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 40px;
+  border: 1px solid #50d7ff;
+  background: linear-gradient(
+    180deg,#0866af,#09254d
+  );
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  box-shadow: 0 0 14px #008cff66,
+    inset 0 0 10px #42dfff33;
+}
+
+nav a.active {
+  background: linear-gradient(
+    180deg,#08a5ef,#0753a6
+  );
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric {
+  background: linear-gradient(
+    135deg,#103764,#071f43
+  );
+  border-radius: 18px;
+  padding: 18px 14px;
+  border: 1px solid #237ab3;
+  box-shadow: 0 0 14px #008cff22;
+}
+
+.metric strong {
+  display: block;
+  font-size: 30px;
+  color: #72e2ff;
+}
+
+.metric span {
+  font-size: 12px;
+  color: #b8d8f4;
+}
+
+h2 {
+  font-size: 21px;
+  margin-top: 28px;
+  color: #ffffff;
+}
+
+.notice {
+  background: #0b315e;
+  border: 1px solid #256897;
+  color: #a8e4ff;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+input,select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #276a9d;
+  background: #0a2b54;
+  border-radius: 13px;
+  font-size: 16px;
+  margin: 6px 0;
+  color: #ffffff;
+  font-family: inherit;
+}
+
+input::placeholder {
+  color: #9ab9d7;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #50d7ff;
+  outline-offset: 2px;
+}
+
+option {
+  background: #09264a;
+  color: white;
+}
+
+.products {
+  display: grid;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.product {
+  background: linear-gradient(
+    145deg,#123866,#081f43
+  );
+  border: 1px solid #287db3;
+  border-radius: 18px;
+  box-shadow: 0 0 14px #008cff22;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px;
+}
+
+.photo {
+  width: 105px;
+  min-width: 105px;
+  height: 135px;
+  object-fit: contain;
+  background: #eaf2fb;
+  border-radius: 12px;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  color: #9ab9d7;
+  background: #102e54;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.info h3 {
+  font-size: 16px;
+  margin: 7px 0;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.info p {
+  font-size: 12px;
+  margin: 7px 0;
+  color: #c5def4;
+  line-height: 1.4;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: bold;
+  color: #70dfff;
+}
+
+.info .price {
+  color: #7be7ff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.info .profit {
+  color: #72e6ac;
+  font-weight: bold;
+}
+
+.source {
+  font-size: 12px;
+  color: #70dfff;
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 9px;
+}
+
+.product .source {
+  padding: 9px 13px;
+  border: 1px solid #43bdff;
+  border-radius: 22px;
+  background: #104479;
+  font-weight: bold;
+}
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.platforms a {
+  padding: 10px 16px;
+  border: 1px solid #286da3;
+  border-radius: 20px;
+  background: #0c2b53;
+}
+
+footer {
+  text-align: center;
+  color: #9ab9d7;
+  font-size: 12px;
+  padding: 35px 0;
+}
+
+@media(min-width:750px) {
+  .products {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:360px) {
+  .photo {
+    width: 85px;
+    min-width: 85px;
+    height: 110px;
+  }
+
+  .product {
+    padding: 10px;
+    gap: 9px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<img id="logo" hidden alt="Logo Caixeta 3D">
-<div id="marca"><strong>CAIXETA 3D</strong></div>
+<img id="logo"
+src="logo-caixeta.jpeg"
+alt="Logo oficial Caixeta 3D">
+
+<div class="marca">CAIXETA 3D</div>
+
 <h1>Radar de Mercado</h1>
-<p>Inteligência comercial para impressão 3D</p>
+
+<p>Inteligência comercial<br>
+para impressão 3D</p>
 </header>
+
 <main>
+
 <nav>
-<a href="index.html">Calculadora</a>
-<a class="active" href="mercado.html">Radar de Mercado</a>
+<a href="index.html">← Voltar ao início</a>
+<a href="index.html#cx-calculadora"
+class="active">Calculadora</a>
 </nav>
+
 <div class="summary">
-<div class="metric"><strong id="total">0</strong><span>Produtos validados</span></div>
-<div class="metric"><strong>5</strong><span>Plataformas previstas</span></div>
+<div class="metric">
+<strong id="total">0</strong>
+<span>Anúncios encontrados</span>
 </div>
+
+<div class="metric">
+<strong id="total-plataformas">0</strong>
+<span>Plataformas encontradas</span>
+</div>
+</div>
+
 <h2>Produtos em destaque</h2>
-<p class="notice" id="status">Modo demonstração do layout. Valores ilustrativos.</p>
-<input id="busca" placeholder="Pesquisar produto...">
-<select id="plataforma">
-<option value="">Todas as plataformas</option>
-<option>Shopee</option>
-<option>TikTok Shop</option>
-<option>Mercado Livre</option>
-<option>Etsy</option>
-<option>Amazon</option>
+
+<p class="notice" id="status"
+role="status">
+Carregando pesquisa de mercado...
+</p>
+
+<input id="busca"
+aria-label="Pesquisar produto"
+placeholder="Pesquisar produto...">
+
+<select id="plataforma"
+aria-label="Filtrar plataforma">
+<option value="">
+Todas as plataformas
+</option>
 </select>
-<select id="regiao">
+
+<select id="regiao"
+aria-label="Filtrar região">
 <option value="">Brasil e mundo</option>
 <option>Brasil</option>
 <option>Internacional</option>
 </select>
-<div class="products" id="produtos"></div>
+
+<div class="products" id="produtos">
+</div>
+
 <h2>Plataformas de pesquisa</h2>
-<p><a class="source" href="https://shopee.com.br/">Shopee</a></p>
-<p><a class="source" href="https://www.tiktok.com/">TikTok Shop</a></p>
-<p><a class="source" href="https://www.mercadolivre.com.br/">Mercado Livre</a></p>
-<p><a class="source" href="https://www.etsy.com/">Etsy</a></p>
-<p><a class="source" href="https://www.amazon.com.br/">Amazon</a></p>
-<footer>Caixeta 3D • Radar de Mercado</footer>
+
+<div class="platforms">
+<a class="source"
+href="https://shopee.com.br/">Shopee</a>
+
+<a class="source"
+href="https://www.tiktok.com/">
+TikTok Shop</a>
+
+<a class="source"
+href="https://www.mercadolivre.com.br/">
+Mercado Livre</a>
+
+<a class="source"
+href="https://www.etsy.com/">Etsy</a>
+
+<a class="source"
+href="https://www.amazon.com.br/">
+Amazon</a>
+</div>
+
+<footer>
+CAIXETA 3D • Radar de Mercado
+</footer>
+
 </main>
+
 <script>
-const el=id=>document.getElementById(id);
-fetch('index.html').then(r=>r.text()).then(html=>{
-const doc=new DOMParser().parseFromString(html,'text/html');
-const img=doc.querySelector('img.logo');
-if(img&&img.getAttribute('src')){
-el('logo').src=img.getAttribute('src');
-el('logo').hidden=false;
-el('marca').hidden=true;
+const el = id => document.getElementById(id);
+
+let dados = [];
+
+function texto(tag, value, classe) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (classe) node.className = classe;
+  return node;
 }
-}).catch(()=>{});
-const exemplos=[
-{nome:'Dragão articulado',categoria:'Brinquedos',regiao:'Brasil',preco:'R$ 45,00',custo:'R$ 12,00',lucro:'R$ 33,00',plataforma:'Shopee'},
-{nome:'Vaso decorativo',categoria:'Decoração',regiao:'Internacional',preco:'R$ 35,00',custo:'R$ 8,00',lucro:'R$ 27,00',plataforma:'Etsy'},
-{nome:'Chaveiro personalizado',categoria:'Presentes',regiao:'Brasil',preco:'R$ 15,00',custo:'R$ 3,00',lucro:'R$ 12,00',plataforma:'TikTok Shop'},
-{nome:'Mini Jesus',categoria:'Artigos religiosos',regiao:'Brasil',preco:'R$ 15,00',custo:'R$ 5,00',lucro:'R$ 10,00',plataforma:'Mercado Livre'},
-{nome:'Organizador de mesa',categoria:'Organização',regiao:'Internacional',preco:'R$ 40,00',custo:'R$ 12,00',lucro:'R$ 28,00',plataforma:'Amazon'}
-];
-let dados=exemplos;
-let demo=true;
-function texto(tag,value,classe){
-const node=document.createElement(tag);
-node.textContent=value;
-if(classe)node.className=classe;
-return node;
+
+function render() {
+  el('produtos').replaceChildren();
+
+  const lista = dados.filter(p =>
+    String(p.nome).toLowerCase().includes(
+      el('busca').value.toLowerCase()
+    ) &&
+    (!el('plataforma').value ||
+      p.plataforma === el('plataforma').value) &&
+    (!el('regiao').value ||
+      p.regiao === el('regiao').value)
+  );
+
+  lista.forEach(p => {
+    const card = texto('article','','product');
+
+    const placeholder = () =>
+      texto('div','Foto indisponível',
+      'photo placeholder');
+
+    let foto = placeholder();
+
+    if (p.imagem &&
+        /^https:\/\//i.test(p.imagem)) {
+
+      foto = document.createElement('img');
+      foto.className = 'photo';
+      foto.src = p.imagem;
+      foto.alt = p.nome;
+      foto.loading = 'lazy';
+
+      foto.onerror = () =>
+        foto.replaceWith(placeholder());
+    }
+
+    card.appendChild(foto);
+
+    const info = texto('div','','info');
+
+    info.appendChild(
+      texto('span',p.plataforma,'tag')
+    );
+
+    info.appendChild(
+      texto('h3',p.nome)
+    );
+
+    info.appendChild(
+      texto('p',(p.categoria || '') +
+      ' • ' + (p.regiao || ''))
+    );
+
+    info.appendChild(
+      texto('p','Preço: ' +
+      (p.preco || 'Não informado'),'price')
+    );
+
+    info.appendChild(
+      texto('p','Custo: ' +
+      (p.custo || 'A calcular'))
+    );
+
+    info.appendChild(
+      texto('p','Lucro estimado: ' +
+      (p.lucro || 'A calcular'),'profit')
+    );
+
+    info.appendChild(
+      texto('p','Demanda: ' +
+      (p.demanda || 'Não verificada'))
+    );
+
+    if (p.link && /^https:\/\//i.test(p.link)) {
+      const link = texto(
+        'a','Ver anúncio →','source'
+      );
+
+      link.href = p.link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      info.appendChild(link);
+    }
+
+    card.appendChild(info);
+    el('produtos').appendChild(card);
+  });
+
+  if (!lista.length) {
+    el('produtos').textContent =
+      'Nenhum produto encontrado.';
+  }
 }
-function render(){
-el('produtos').replaceChildren();
-const lista=dados.filter(p=>
-String(p.nome).toLowerCase().includes(el('busca').value.toLowerCase())&&
-(!el('plataforma').value||p.plataforma===el('plataforma').value)&&
-(!el('regiao').value||p.regiao===el('regiao').value));
-lista.forEach(p=>{
-const card=texto('article','','product');
-const placeholder=()=>texto('div','Foto indisponível','photo placeholder');
-let foto=placeholder();
-if(p.imagem&&/^https:\/\//i.test(p.imagem)){
-foto=document.createElement('img');
-foto.className='photo';
-foto.src=p.imagem;
-foto.alt=p.nome;
-foto.loading='lazy';
-foto.onerror=()=>foto.replaceWith(placeholder());
-}
-card.appendChild(foto);
-const info=texto('div','','info');
-info.appendChild(texto('span',demo?'EXEMPLO VISUAL':p.plataforma,'tag'));
-info.appendChild(texto('h3',p.nome));
-info.appendChild(texto('p',(p.categoria||'')+' • '+p.regiao));
-info.appendChild(texto('p','Preço: '+(p.preco||'Não informado')));
-info.appendChild(texto('p','Custo: '+(p.custo||'Não informado')));
-info.appendChild(texto('p','Lucro estimado: '+(p.lucro||'Não calculado'),'profit'));
-info.appendChild(texto('p','Demanda: '+(p.demanda||'Não verificada')));
-if(!demo&&p.link&&/^https:\/\//i.test(p.link)){
-const link=texto('a','Ver anúncio','source');
-link.href=p.link;
-link.target='_blank';
-link.rel='noopener noreferrer';
-info.appendChild(link);
-}
-card.appendChild(info);
-el('produtos').appendChild(card);
+
+['busca','plataforma','regiao'].forEach(id => {
+  el(id).addEventListener('input',render);
+  el(id).addEventListener('change',render);
 });
-if(!lista.length)el('produtos').textContent='Nenhum produto encontrado.';
-}
-['busca','plataforma','regiao'].forEach(id=>{
-el(id).addEventListener('input',render);
-el(id).addEventListener('change',render);
+
+fetch('mercado.json',{cache:'no-store'})
+.then(r => {
+  if (!r.ok) throw new Error('Falha na leitura');
+  return r.json();
+})
+.then(d => {
+  const validos = (d.produtos || []).filter(p =>
+    p.validado === true &&
+    p.nome &&
+    p.plataforma &&
+    p.link
+  );
+
+  dados = validos;
+
+  el('total').textContent = dados.length;
+
+  const plataformas = [...new Set(
+    dados.map(p => p.plataforma)
+  )].sort();
+
+  el('total-plataformas').textContent =
+    plataformas.length;
+
+  plataformas.forEach(nome => {
+    const opcao = document.createElement('option');
+    opcao.value = nome;
+    opcao.textContent = nome;
+    el('plataforma').appendChild(opcao);
+  });
+
+  el('status').textContent =
+    'Última atualização: ' +
+    (d.atualizacao ||
+     d.atualizado ||
+     'Não informada') +
+    ' • Vendas não verificadas.';
+
+  render();
+})
+.catch(() => {
+  el('status').textContent =
+    'Não foi possível carregar os dados. ' +
+    'Atualize a página e tente novamente.';
+
+  render();
 });
-render();
-fetch('mercado.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
-const validos=(d.produtos||[]).filter(p=>p.validado===true&&p.nome&&p.plataforma&&p.link);
-if(validos.length){
-dados=validos;
-demo=false;
-el('total').textContent=dados.length;
-el('status').textContent='Última atualização: '+(d.atualizacao||d.atualizado||'Não informada');
-render();
-}
-}).catch(()=>{});
 </script>
-<style>
-@media (max-width: 640px) {
-  .product-card {
-    display: grid !important;
-    grid-template-columns: 110px minmax(0,1fr);
-    gap: 12px;
-    padding: 12px;
-    border-radius: 16px;
-  }
-  .product-visual {
-    width: 110px;
-    height: 140px;
-    padding: 0;
-    border-radius: 12px;
-  }
-  .product-card img {
-    width: 100%;
-    object-fit: contain;
-  }
-  .product-body {
-    padding: 0;
-    gap: 6px;
-  }
-  .product-title {
-    font-size: 17px;
-  }
-  .info-box {
-    padding: 8px;
-  }
-  .info-box strong {
-    font-size: 15px;
-  }
-}
-</style></body>
+
+</body>
 </html>
