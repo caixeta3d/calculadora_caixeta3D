@@ -587,5 +587,461 @@ fetch('mercado.json',{cache:'no-store'})
 });
 </script>
 
+<style>
+.cx-ranking {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid #287db3;
+  border-radius: 18px;
+  background: #09264a;
+}
+.cx-ranking h2 {
+  margin: 0 0 16px;
+  color: #72dfff;
+}
+.cx-ranking-menu {
+  display: grid;
+  gap: 10px;
+}
+.cx-ranking button {
+  width: 100%;
+  padding: 15px;
+  text-align: left;
+  border: 1px solid #43bdff;
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,#164c82,#09254d
+  );
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.cx-ranking button[aria-pressed="true"] {
+  background: linear-gradient(
+    180deg,#079cf4,#06438e
+  );
+  box-shadow: 0 0 15px #008cff88;
+}
+.cx-ranking-status {
+  color: #bce5ff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cx-ranking a {
+  color: #72dfff;
+}
+</style>
+
+<script>
+(function () {
+  const painel = document.createElement('section');
+  painel.className = 'cx-ranking';
+
+  painel.innerHTML = `
+    <h2>Ranking de Mercado 3D</h2>
+
+    <div class="cx-ranking-menu">
+      <button data-modo="todos">
+        Todos os produtos
+      </button>
+      <button data-modo="mais-vendidos">
+        🏆 Mais vendidos
+      </button>
+      <button data-modo="tendencias">
+        🔥 Produtos em tendência
+      </button>
+      <button data-modo="avaliados">
+        ⭐ Mais avaliados
+      </button>
+      <button data-modo="lucro">
+        📈 Oportunidades de lucro
+      </button>
+      <button data-modo="tiktok">
+        ♪ TikTok Shop
+      </button>
+    </div>
+
+    <p class="cx-ranking-status"
+       id="cx-ranking-status"
+       role="status"></p>
+
+    <a id="cx-tiktok-link"
+       href="https://seller-br.tiktok.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       hidden>
+       Consultar central do TikTok Shop
+    </a>
+  `;
+
+  const resumo = document.querySelector('.summary');
+  resumo.after(painel);
+
+  const botoes = painel.querySelectorAll('button');
+  const originalRender = render;
+
+  let modo = 'todos';
+
+  function numero(v) {
+    return typeof v === 'number' &&
+      Number.isFinite(v);
+  }
+
+  function avaliacoes(p) {
+    if (numero(p.avaliacoes)) {
+      return p.avaliacoes;
+    }
+
+    const m = String(p.demanda || '')
+      .match(/(\d+)\s+avalia/i);
+
+    return m ? Number(m[1]) : null;
+  }
+
+  function tiktok(p) {
+    if (/tiktok/i.test(p.plataforma || '')) {
+      return true;
+    }
+
+    try {
+      const u = new URL(p.link);
+      return u.hostname === 'shop.tiktok.com' ||
+        u.hostname.endsWith('.shop.tiktok.com') ||
+        (
+          (u.hostname === 'tiktok.com' ||
+           u.hostname.endsWith('.tiktok.com')) &&
+          /\/shop\//i.test(u.pathname)
+        );
+    } catch {
+      return false;
+    }
+  }
+
+  render = function () {
+    const todos = dados;
+    let lista = [...todos];
+
+    let mensagem =
+      'Exibindo anúncios encontrados na pesquisa.';
+
+    function ordenar(campo) {
+      lista = lista.filter(p =>
+        numero(campo(p))
+      ).sort((a,b) => campo(b) - campo(a));
+    }
+
+    if (modo === 'mais-vendidos') {
+      ordenar(p => p.vendas_30d);
+      mensagem = lista.length
+        ? 'Ranking por unidades vendidas em 30 dias.'
+        : 'Aguardando dados verificáveis de vendas.';
+    }
+
+    if (modo === 'tendencias') {
+      ordenar(p => p.crescimento_vendas_30d_pct);
+      mensagem = lista.length
+        ? 'Ranking por crescimento de vendas.'
+        : 'Aguardando histórico para medir tendências.';
+    }
+
+    if (modo === 'avaliados') {
+      ordenar(avaliacoes);
+      mensagem = lista.length
+        ? 'Ordem por quantidade de avaliações.'
+        : 'Nenhuma avaliação disponível na pesquisa.';
+    }
+
+    if (modo === 'lucro') {
+      ordenar(p => p.lucro_liquido_brl);
+      mensagem = lista.length
+        ? 'Ranking por lucro líquido calculado em reais.'
+        : 'Aguardando custos e taxas de fabricação e venda.';
+    }
+
+    if (modo === 'tiktok') {
+      lista = lista.filter(tiktok);
+      mensagem = lista.length
+        ? 'Anúncios identificados como TikTok Shop.'
+        : 'Nenhum anúncio do TikTok Shop na pesquisa atual.';
+    }
+
+    dados = lista;
+
+    try {
+      originalRender();
+    } finally {
+      dados = todos;
+    }
+
+    document.getElementById(
+      'cx-ranking-status'
+    ).textContent = mensagem;
+
+    document.getElementById(
+      'cx-tiktok-link'
+    ).hidden = modo !== 'tiktok';
+
+    botoes.forEach(b => {
+      b.setAttribute(
+        'aria-pressed',
+        String(b.dataset.modo === modo)
+      );
+    });
+  };
+
+  botoes.forEach(b => {
+    b.addEventListener('click', () => {
+      modo = b.dataset.modo;
+      render();
+    });
+  });
+
+  ['busca','plataforma','regiao'].forEach(id => {
+    const campo = document.getElementById(id);
+    campo.addEventListener('input', () => render());
+    campo.addEventListener('change', () => render());
+  });
+
+  const inicial = location.hash.slice(1);
+
+  if ([...botoes].some(
+    b => b.dataset.modo === inicial
+  )) {
+    modo = inicial;
+  }
+
+  render();
+})();
+</script>
+
+<style>
+.cx-ranking {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid #287db3;
+  border-radius: 18px;
+  background: #09264a;
+}
+.cx-ranking h2 {
+  margin: 0 0 16px;
+  color: #72dfff;
+}
+.cx-ranking-menu {
+  display: grid;
+  gap: 10px;
+}
+.cx-ranking button {
+  width: 100%;
+  padding: 15px;
+  text-align: left;
+  border: 1px solid #43bdff;
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,#164c82,#09254d
+  );
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.cx-ranking button[aria-pressed="true"] {
+  background: linear-gradient(
+    180deg,#079cf4,#06438e
+  );
+  box-shadow: 0 0 15px #008cff88;
+}
+.cx-ranking-status {
+  color: #bce5ff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cx-ranking a {
+  color: #72dfff;
+}
+</style>
+
+<script>
+(function () {
+  const painel = document.createElement('section');
+  painel.className = 'cx-ranking';
+
+  painel.innerHTML = `
+    <h2>Ranking de Mercado 3D</h2>
+
+    <div class="cx-ranking-menu">
+      <button data-modo="todos">
+        Todos os produtos
+      </button>
+      <button data-modo="mais-vendidos">
+        🏆 Mais vendidos
+      </button>
+      <button data-modo="tendencias">
+        🔥 Produtos em tendência
+      </button>
+      <button data-modo="avaliados">
+        ⭐ Mais avaliados
+      </button>
+      <button data-modo="lucro">
+        📈 Oportunidades de lucro
+      </button>
+      <button data-modo="tiktok">
+        ♪ TikTok Shop
+      </button>
+    </div>
+
+    <p class="cx-ranking-status"
+       id="cx-ranking-status"
+       role="status"></p>
+
+    <a id="cx-tiktok-link"
+       href="https://seller-br.tiktok.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       hidden>
+       Consultar central do TikTok Shop
+    </a>
+  `;
+
+  const resumo = document.querySelector('.summary');
+  resumo.after(painel);
+
+  const botoes = painel.querySelectorAll('button');
+  const originalRender = render;
+
+  let modo = 'todos';
+
+  function numero(v) {
+    return typeof v === 'number' &&
+      Number.isFinite(v);
+  }
+
+  function avaliacoes(p) {
+    if (numero(p.avaliacoes)) {
+      return p.avaliacoes;
+    }
+
+    const m = String(p.demanda || '')
+      .match(/(\d+)\s+avalia/i);
+
+    return m ? Number(m[1]) : null;
+  }
+
+  function tiktok(p) {
+    if (/tiktok/i.test(p.plataforma || '')) {
+      return true;
+    }
+
+    try {
+      const u = new URL(p.link);
+      return u.hostname === 'shop.tiktok.com' ||
+        u.hostname.endsWith('.shop.tiktok.com') ||
+        (
+          (u.hostname === 'tiktok.com' ||
+           u.hostname.endsWith('.tiktok.com')) &&
+          /\/shop\//i.test(u.pathname)
+        );
+    } catch {
+      return false;
+    }
+  }
+
+  render = function () {
+    const todos = dados;
+    let lista = [...todos];
+
+    let mensagem =
+      'Exibindo anúncios encontrados na pesquisa.';
+
+    function ordenar(campo) {
+      lista = lista.filter(p =>
+        numero(campo(p))
+      ).sort((a,b) => campo(b) - campo(a));
+    }
+
+    if (modo === 'mais-vendidos') {
+      ordenar(p => p.vendas_30d);
+      mensagem = lista.length
+        ? 'Ranking por unidades vendidas em 30 dias.'
+        : 'Aguardando dados verificáveis de vendas.';
+    }
+
+    if (modo === 'tendencias') {
+      ordenar(p => p.crescimento_vendas_30d_pct);
+      mensagem = lista.length
+        ? 'Ranking por crescimento de vendas.'
+        : 'Aguardando histórico para medir tendências.';
+    }
+
+    if (modo === 'avaliados') {
+      ordenar(avaliacoes);
+      mensagem = lista.length
+        ? 'Ordem por quantidade de avaliações.'
+        : 'Nenhuma avaliação disponível na pesquisa.';
+    }
+
+    if (modo === 'lucro') {
+      ordenar(p => p.lucro_liquido_brl);
+      mensagem = lista.length
+        ? 'Ranking por lucro líquido calculado em reais.'
+        : 'Aguardando custos e taxas de fabricação e venda.';
+    }
+
+    if (modo === 'tiktok') {
+      lista = lista.filter(tiktok);
+      mensagem = lista.length
+        ? 'Anúncios identificados como TikTok Shop.'
+        : 'Nenhum anúncio do TikTok Shop na pesquisa atual.';
+    }
+
+    dados = lista;
+
+    try {
+      originalRender();
+    } finally {
+      dados = todos;
+    }
+
+    document.getElementById(
+      'cx-ranking-status'
+    ).textContent = mensagem;
+
+    document.getElementById(
+      'cx-tiktok-link'
+    ).hidden = modo !== 'tiktok';
+
+    botoes.forEach(b => {
+      b.setAttribute(
+        'aria-pressed',
+        String(b.dataset.modo === modo)
+      );
+    });
+  };
+
+  botoes.forEach(b => {
+    b.addEventListener('click', () => {
+      modo = b.dataset.modo;
+      render();
+    });
+  });
+
+  ['busca','plataforma','regiao'].forEach(id => {
+    const campo = document.getElementById(id);
+    campo.addEventListener('input', () => render());
+    campo.addEventListener('change', () => render());
+  });
+
+  const inicial = location.hash.slice(1);
+
+  if ([...botoes].some(
+    b => b.dataset.modo === inicial
+  )) {
+    modo = inicial;
+  }
+
+  render();
+})();
+</script>
+
 </body>
 </html>
