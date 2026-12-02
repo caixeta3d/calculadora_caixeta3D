@@ -1,136 +1,114 @@
+import os
 import json
 import re
 import html
 import urllib.request
 import urllib.parse
-import xml.etree.ElementTree as ET
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-fontes = [
-    ("Shopee", "Brasil", "shopee.com.br"),
-    ("TikTok Shop", "Brasil", "tiktok.com"),
-    ("Mercado Livre", "Brasil", "mercadolivre.com.br"),
-    ("Etsy", "Internacional", "etsy.com"),
-    ("Amazon", "Internacional", "amazon.com")
+chave = os.environ.get("SERPAPI_KEY")
+
+if not chave:
+    raise RuntimeError("SERPAPI_KEY nao configurada")
+
+pesquisas = [
+    ("Brasil", "br", "pt", "produtos impressos em 3D"),
+    ("Brasil", "br", "pt", "decoracao impressa em 3D"),
+    ("Brasil", "br", "pt", "brinquedos impressos em 3D"),
+    ("Internacional", "us", "en", "3D printed products"),
+    ("Internacional", "us", "en", "3D printed home decor"),
+    ("Internacional", "us", "en", "3D printed articulated toys")
 ]
 
 produtos = []
 vistos = set()
 
-def baixar(url):
-    req = urllib.request.Request(
-        url, headers={"User-Agent": "Mozilla/5.0"}
+def seguro(url):
+    return (
+        isinstance(url, str)
+        and url.startswith("https://")
+        and not any(c in url for c in "\"'<>")
     )
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return r.read().decode("utf-8", errors="replace")
 
-def objetos(x):
-    if isinstance(x, dict):
-        if "Product" in str(x.get("@type", "")):
-            yield x
-        for v in x.values():
-            yield from objetos(v)
-    elif isinstance(x, list):
-        for v in x:
-            yield from objetos(v)
+for regiao, pais, idioma, termo in pesquisas:
+    parametros = urllib.parse.urlencode({
+        "engine": "google_shopping",
+        "q": termo,
+        "gl": pais,
+        "hl": idioma,
+        "api_key": chave
+    })
 
-def anuncio_valido(link, dominio):
-    u = urllib.parse.urlparse(link)
-    host = u.hostname or ""
-    if not (host == dominio or host.endswith("." + dominio)):
-        return False
-    return bool(re.search(
-        r"/listing/\d+|/dp/|/product/|/shop/pdp/|/p/MLB|/MLB-\d+|-i\.\d+\.\d+",
-        u.path, re.I
-    ))
+    try:
+        url = "https://serpapi.com/search.json?" + parametros
+        with urllib.request.urlopen(url, timeout=60) as resposta:
+            dados = json.load(resposta)
 
-for plataforma, regiao, dominio in fontes:
-    termos = (
-        ["impresso em 3D", "dragao articulado 3D", "vaso impresso 3D"]
-        if regiao == "Brasil"
-        else ["3D printed", "3D printed articulated", "3D printed decor"]
-    )
-    for termo in termos:
-        consulta = urllib.parse.quote(
-            f'site:{dominio} "{termo}"'
-        )
-        try:
-            rss = baixar(
-                "https://www.bing.com/search?format=rss&q=" + consulta
-            )
-            for item in ET.fromstring(rss).findall(".//item"):
-                link = item.findtext("link", "")
-                if link in vistos or not anuncio_valido(link, dominio):
-                    continue
-                vistos.add(link)
-                try:
-                    pagina = baixar(link)
-                    blocos = re.findall(
-                        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
-                        pagina, re.S | re.I
-                    )
-                    for bloco in blocos:
-                        try:
-                            dados = json.loads(bloco)
-                        except Exception:
-                            continue
-                        for p in objetos(dados):
-                            nome = str(p.get("name") or "")
-                            descricao = str(p.get("description") or "")
-                            texto = (nome + " " + descricao).lower()
-                            if not re.search(
-                                r"3d print|impress[ãa]o 3d|impress[oa]s? em 3d",
-                                texto
-                            ):
-                                continue
-                            if re.search(
-                                r"\bstl\b|digital download|arquivo digital|filamento|impressora 3d",
-                                nome.lower()
-                            ):
-                                continue
-                            imagem = p.get("image", "")
-                            if isinstance(imagem, list):
-                                imagem = imagem[0] if imagem else ""
-                            if isinstance(imagem, dict):
-                                imagem = imagem.get("url", "")
-                            oferta = p.get("offers", {})
-                            if isinstance(oferta, list):
-                                oferta = oferta[0] if oferta else {}
-                            if not isinstance(oferta, dict):
-                                continue
-                            preco = oferta.get("price")
-                            moeda = oferta.get("priceCurrency")
-                            if not nome or preco is None or not moeda:
-                                continue
-                            if not str(imagem).startswith("https://"):
-                                continue
-                            if any(c in imagem for c in "\"'<>"):
-                                continue
-                            valor = f"{moeda} {preco}"
-                            produtos.append({
-                                "nome": html.escape(nome),
-                                "titulo": html.escape(nome),
-                                "categoria": "Impressao 3D",
-                                "plataforma": plataforma,
-                                "regiao": regiao,
-                                "imagem": imagem,
-                                "preco": html.escape(valor),
-                                "custo": "A calcular",
-                                "lucro": "A calcular",
-                                "demanda": "Vendas nao verificadas",
-                                "fonte": html.escape(link),
-                                "link": link,
-                                "validado": True
-                            })
-                except Exception as erro:
-                    print(plataforma, erro)
-        except Exception as erro:
-            print(plataforma, erro)
+        if dados.get("error"):
+            print("Falha na consulta:", termo)
+            continue
+
+        for p in dados.get("shopping_results", []):
+            nome = str(p.get("title") or "")
+            preco = str(p.get("price") or "")
+            loja = str(p.get("source") or "")
+            imagem = p.get("thumbnail") or p.get("serpapi_thumbnail")
+            link = p.get("product_link") or p.get("link")
+
+            if not re.search(
+                r"3d print|impress[ãa]o 3d|impress[oa]s? em 3d",
+                nome, re.I
+            ):
+                continue
+
+            if re.search(
+                r"\bstl\b|\b3mf\b|filamento|filament|digital download|arquivo digital|impressora|3d printer",
+                nome, re.I
+            ):
+                continue
+
+            if not nome or not preco or not loja:
+                continue
+
+            if not seguro(imagem) or not seguro(link):
+                continue
+
+            identificador = (regiao, nome.lower(), loja)
+
+            if identificador in vistos:
+                continue
+
+            vistos.add(identificador)
+
+            avaliacoes = p.get("reviews")
+            demanda = "Vendas nao verificadas"
+
+            if isinstance(avaliacoes, int):
+                demanda = f"{avaliacoes} avaliacoes; vendas nao verificadas"
+
+            produtos.append({
+                "nome": html.escape(nome),
+                "titulo": html.escape(nome),
+                "categoria": "Impressao 3D",
+                "plataforma": html.escape(loja),
+                "regiao": regiao,
+                "imagem": imagem,
+                "preco": html.escape(preco),
+                "custo": "A calcular",
+                "lucro": "A calcular",
+                "demanda": demanda,
+                "fonte": html.escape(link),
+                "link": link,
+                "validado": True
+            })
+
+    except Exception as erro:
+        print("Falha:", termo, type(erro).__name__)
 
 if not produtos:
     raise RuntimeError(
-        "Nenhum anuncio validado. Dados anteriores preservados."
+        "Nenhum produto encontrado. Dados anteriores preservados."
     )
 
 agora = datetime.now(
@@ -144,4 +122,4 @@ with open("mercado.json", "w", encoding="utf-8") as f:
         "produtos": produtos
     }, f, ensure_ascii=False, indent=2)
 
-print("Anuncios encontrados:", len(produtos))
+print("Produtos encontrados:", len(produtos))
