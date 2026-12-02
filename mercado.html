@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixeta 3D | Radar de Mercado</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#071d4d,#1765b2);color:white;min-height:100vh}
+main{max-width:1100px;margin:auto;padding:20px}
+header{text-align:center;padding:30px 12px}
+h1{color:#91dcff;font-size:30px}
+p{line-height:1.5}
+nav{display:flex;gap:10px;margin-bottom:25px}
+nav a{flex:1;text-align:center;background:#124879;color:white;text-decoration:none;padding:15px 8px;border-radius:12px;font-weight:bold}
+nav a.active{background:#168acb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#102e50;border:1px solid #3276a4;border-radius:16px;padding:18px}
+.card h3{margin:8px 0;color:#a4e4ff}
+.panel{background:#102e50;border-radius:18px;padding:20px;margin-top:20px}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #5599cc;border-radius:10px;font-size:16px;background:#edf6ff;color:#102b50}
+small{color:#c3dff5}
+a{color:#91dcff}
+.status{color:#a4e4ff;font-size:14px}
+.product{border-bottom:1px solid #345678;padding:15px 0}
+footer{text-align:center;padding:30px;color:#c3dff5}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>CAIXETA 3D</h1>
+<h2>Radar de Mercado 3D</h2>
+<p>Inteligência de mercado para impressão 3D</p>
+</header>
+<nav>
+<a href="index.html">Calculadora</a>
+<a class="active" href="mercado.html">Radar de Mercado</a>
+</nav>
+<div class="grid">
+<div class="card"><h3>Brasil</h3><small>Mercado nacional</small></div>
+<div class="card"><h3>Mundo</h3><small>Mercado internacional</small></div>
+<div class="card"><h3 id="total">0</h3><small>Produtos monitorados</small></div>
+<div class="card"><h3>Tendências</h3><small>Oportunidades comerciais</small></div>
+</div>
+<section class="panel">
+<h2>Produtos em destaque</h2>
+<p class="status" id="status">Verificando dados...</p>
+<input id="busca" placeholder="Pesquisar produto...">
+<select id="regiao">
+<option value="">Todos os mercados</option>
+<option value="Brasil">Brasil</option>
+<option value="Internacional">Internacional</option>
+</select>
+<div id="produtos"></div>
+</section>
+<section class="panel">
+<h2>Fontes de pesquisa</h2>
+<p><a href="https://www.mercadolivre.com.br/">Mercado Livre</a></p>
+<p><a href="https://shopee.com.br/">Shopee</a></p>
+<p><a href="https://www.etsy.com/">Etsy</a></p>
+<p><a href="https://trends.google.com/">Google Trends</a></p>
+<p><a href="https://makerworld.com/">MakerWorld</a></p>
+<p><a href="https://www.printables.com/">Printables</a></p>
+<small>Fontes candidatas. Downloads, buscas e popularidade não equivalem a vendas comprovadas.</small>
+</section>
+<footer>Caixeta 3D | Inteligência de Mercado</footer>
+</main>
+<script>
+let dados=[];
+const el=id=>document.getElementById(id);
+function render(){
+const busca=el('busca').value.toLowerCase();
+const regiao=el('regiao').value;
+const lista=dados.filter(p=>
+String(p.nome||'').toLowerCase().includes(busca)&&
+(!regiao||p.regiao===regiao));
+el('produtos').replaceChildren();
+lista.forEach(p=>{
+const div=document.createElement('div');
+div.className='product';
+const titulo=document.createElement('h3');
+titulo.textContent=p.nome;
+div.appendChild(titulo);
+['regiao','preco','lucro','demanda','fonte'].forEach(c=>{
+const linha=document.createElement('p');
+linha.textContent=c+': '+(p[c]??'Não informado');
+div.appendChild(linha);
+});
+el('produtos').appendChild(div);
+});
+if(!lista.length){
+el('produtos').textContent=dados.length?'Nenhum produto encontrado.':'Aguardando os primeiros dados de mercado.';
+}
+}
+el('busca').addEventListener('input',render);
+el('regiao').addEventListener('change',render);
+fetch('mercado.json',{cache:'no-store'})
+.then(r=>{if(!r.ok)throw Error();return r.json()})
+.then(d=>{
+dados=Array.isArray(d.produtos)?d.produtos:[];
+el('total').textContent=dados.length;
+el('status').textContent='Última atualização: '+(d.atualizacao||'Não informada');
+render();
+})
+.catch(()=>{
+el('status').textContent='Atualização automática ainda não configurada.';
+render();
+});
+</script>
+</body>
+</html>
