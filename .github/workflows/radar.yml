@@ -23,6 +23,8 @@ jobs:
           python-version: '3.12'
 
       - name: Pesquisar mercado
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python radar.py
 
       - name: Salvar resultados
@@ -37,3 +39,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
