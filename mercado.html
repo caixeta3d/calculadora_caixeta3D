@@ -7,331 +7,379 @@
 <title>Caixeta 3D | Radar de Mercado</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(
+ellipse at top right,#104c91,
+transparent 40%),#041b3d;
+color:#fff;
+font-family:system-ui,sans-serif;
 }
 
-:root {
-  color-scheme: dark;
+header{
+position:relative;
+isolation:isolate;
+overflow:hidden;
+text-align:center;
+padding:24px 20px 45px;
+background:radial-gradient(
+ellipse at center,#193453,#041b3d 75%);
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at top right,
-    #104c91, transparent 40%),
-    #041b3d;
-  color: #ffffff;
-  font-family: system-ui, sans-serif;
+header::before,header::after{
+content:"";
+position:absolute;
+z-index:-1;
+width:150%;
+height:190px;
+border-radius:50%;
+border:2px solid #32d6ff;
+box-shadow:0 0 25px #008cff,
+0 0 60px #0066ff;
+pointer-events:none;
 }
 
-header {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  text-align: center;
-  padding: 24px 20px 45px;
-  background: radial-gradient(
-    ellipse at center,
-    #193453,
-    #041b3d 75%
-  );
+header::before{
+top:-160px;
+left:-30%;
+transform:rotate(-20deg);
 }
 
-header::before,
-header::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 150%;
-  height: 190px;
-  border-radius: 50%;
-  border: 2px solid #32d6ff;
-  box-shadow: 0 0 25px #008cff,
-              0 0 60px #0066ff;
-  pointer-events: none;
+header::after{
+bottom:-160px;
+left:-25%;
+transform:rotate(8deg);
 }
 
-header::before {
-  top: -160px;
-  left: -30%;
-  transform: rotate(-20deg);
+#logo{
+display:block;
+width:245px;
+max-width:80%;
+height:auto;
+margin:12px auto 20px;
+border:none;
+mix-blend-mode:lighten;
 }
 
-header::after {
-  bottom: -160px;
-  left: -25%;
-  transform: rotate(8deg);
+.marca{
+color:#72dcff;
+font-size:14px;
+font-weight:bold;
+letter-spacing:5px;
 }
 
-#logo {
-  display: block;
-  width: 245px;
-  max-width: 80%;
-  height: auto;
-  margin: 12px auto 20px;
-  border: none;
-  background: transparent;
-  mix-blend-mode: lighten;
+h1{
+font-size:clamp(26px,6vw,36px);
+margin:15px 0 8px;
 }
 
-.marca {
-  color: #72dcff;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 5px;
+header p{
+font-size:15px;
+color:#bce5ff;
+line-height:1.5;
+margin-bottom:0;
 }
 
-h1 {
-  font-size: clamp(26px,6vw,36px);
-  margin: 15px 0 8px;
+main{
+max-width:1100px;
+margin:auto;
+padding:20px 16px;
 }
 
-header p {
-  font-size: 15px;
-  color: #bce5ff;
-  line-height: 1.5;
-  margin-bottom: 0;
+nav{
+display:flex;
+gap:12px;
+margin-bottom:24px;
 }
 
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 20px 16px;
+nav a{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:15px 8px;
+text-align:center;
+text-decoration:none;
+border-radius:40px;
+border:1px solid #50d7ff;
+background:linear-gradient(
+180deg,#0866af,#09254d);
+color:white;
+font-weight:bold;
+font-size:13px;
+box-shadow:0 0 14px #008cff66,
+inset 0 0 10px #42dfff33;
 }
 
-nav {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
+nav a.active{
+background:linear-gradient(
+180deg,#08a5ef,#0753a6);
 }
 
-nav a {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 15px 8px;
-  text-align: center;
-  text-decoration: none;
-  border-radius: 40px;
-  border: 1px solid #50d7ff;
-  background: linear-gradient(
-    180deg,#0866af,#09254d
-  );
-  color: white;
-  font-weight: bold;
-  font-size: 13px;
-  box-shadow: 0 0 14px #008cff66,
-    inset 0 0 10px #42dfff33;
+.summary{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
 }
 
-nav a.active {
-  background: linear-gradient(
-    180deg,#08a5ef,#0753a6
-  );
+.metric{
+background:linear-gradient(
+135deg,#103764,#071f43);
+border-radius:18px;
+padding:18px 14px;
+border:1px solid #237ab3;
+box-shadow:0 0 14px #008cff22;
 }
 
-.summary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.metric strong{
+display:block;
+font-size:30px;
+color:#72e2ff;
 }
 
-.metric {
-  background: linear-gradient(
-    135deg,#103764,#071f43
-  );
-  border-radius: 18px;
-  padding: 18px 14px;
-  border: 1px solid #237ab3;
-  box-shadow: 0 0 14px #008cff22;
+.metric span{
+font-size:12px;
+color:#b8d8f4;
 }
 
-.metric strong {
-  display: block;
-  font-size: 30px;
-  color: #72e2ff;
+h2{
+font-size:21px;
+margin-top:28px;
+color:white;
 }
 
-.metric span {
-  font-size: 12px;
-  color: #b8d8f4;
+.cx-ranking{
+margin:22px 0;
+padding:16px;
+border:1px solid #287db3;
+border-radius:18px;
+background:#09264a;
 }
 
-h2 {
-  font-size: 21px;
-  margin-top: 28px;
-  color: #ffffff;
+.cx-ranking h2{
+margin:0 0 16px;
+color:#72dfff;
 }
 
-.notice {
-  background: #0b315e;
-  border: 1px solid #256897;
-  color: #a8e4ff;
-  padding: 13px;
-  border-radius: 12px;
-  font-size: 12px;
-  line-height: 1.5;
+.cx-ranking-menu{
+display:grid;
+gap:10px;
 }
 
-input,select {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #276a9d;
-  background: #0a2b54;
-  border-radius: 13px;
-  font-size: 16px;
-  margin: 6px 0;
-  color: #ffffff;
-  font-family: inherit;
+.cx-ranking button{
+width:100%;
+padding:15px;
+text-align:left;
+border:1px solid #43bdff;
+border-radius:14px;
+background:linear-gradient(
+180deg,#164c82,#09254d);
+color:white;
+font:inherit;
+font-weight:bold;
+cursor:pointer;
 }
 
-input::placeholder {
-  color: #9ab9d7;
+.cx-ranking button[aria-pressed="true"]{
+background:linear-gradient(
+180deg,#079cf4,#06438e);
+box-shadow:0 0 15px #008cff88;
 }
 
-input:focus,
-select:focus {
-  outline: 2px solid #50d7ff;
-  outline-offset: 2px;
+.cx-ranking-status{
+color:#bce5ff;
+font-size:13px;
+line-height:1.5;
 }
 
-option {
-  background: #09264a;
-  color: white;
+.cx-ranking a{
+color:#72dfff;
+font-size:13px;
 }
 
-.products {
-  display: grid;
-  gap: 15px;
-  margin-top: 18px;
+.notice{
+background:#0b315e;
+border:1px solid #256897;
+color:#a8e4ff;
+padding:13px;
+border-radius:12px;
+font-size:12px;
+line-height:1.5;
 }
 
-.product {
-  background: linear-gradient(
-    145deg,#123866,#081f43
-  );
-  border: 1px solid #287db3;
-  border-radius: 18px;
-  box-shadow: 0 0 14px #008cff22;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-  padding: 14px;
+input,select{
+width:100%;
+padding:15px;
+border:1px solid #276a9d;
+background:#0a2b54;
+border-radius:13px;
+font-size:16px;
+margin:6px 0;
+color:white;
+font-family:inherit;
 }
 
-.photo {
-  width: 105px;
-  min-width: 105px;
-  height: 135px;
-  object-fit: contain;
-  background: #eaf2fb;
-  border-radius: 12px;
+input::placeholder{
+color:#9ab9d7;
 }
 
-.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 12px;
-  color: #9ab9d7;
-  background: #102e54;
+input:focus,select:focus,
+button:focus-visible{
+outline:2px solid #50d7ff;
+outline-offset:2px;
 }
 
-.info {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
+option{
+background:#09264a;
+color:white;
 }
 
-.info h3 {
-  font-size: 16px;
-  margin: 7px 0;
-  line-height: 1.4;
-  color: #ffffff;
+.products{
+display:grid;
+gap:15px;
+margin-top:18px;
 }
 
-.info p {
-  font-size: 12px;
-  margin: 7px 0;
-  color: #c5def4;
-  line-height: 1.4;
+.product{
+background:linear-gradient(
+145deg,#123866,#081f43);
+border:1px solid #287db3;
+border-radius:18px;
+box-shadow:0 0 14px #008cff22;
+overflow:hidden;
+display:flex;
+align-items:flex-start;
+gap:13px;
+padding:14px;
 }
 
-.tag {
-  font-size: 12px;
-  font-weight: bold;
-  color: #70dfff;
+.photo{
+width:105px;
+min-width:105px;
+height:135px;
+object-fit:contain;
+background:#eaf2fb;
+border-radius:12px;
 }
 
-.info .price {
-  color: #7be7ff;
-  font-weight: bold;
-  font-size: 16px;
+.placeholder{
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-size:12px;
+color:#9ab9d7;
+background:#102e54;
 }
 
-.info .profit {
-  color: #72e6ac;
-  font-weight: bold;
+.info{
+flex:1;
+min-width:0;
+overflow-wrap:anywhere;
 }
 
-.source {
-  font-size: 12px;
-  color: #70dfff;
-  display: inline-block;
-  text-decoration: none;
-  margin-top: 9px;
+.info h3{
+font-size:16px;
+margin:7px 0;
+line-height:1.4;
+color:white;
 }
 
-.product .source {
-  padding: 9px 13px;
-  border: 1px solid #43bdff;
-  border-radius: 22px;
-  background: #104479;
-  font-weight: bold;
+.info p{
+font-size:12px;
+margin:7px 0;
+color:#c5def4;
+line-height:1.4;
 }
 
-.platforms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.tag{
+font-size:12px;
+font-weight:bold;
+color:#70dfff;
 }
 
-.platforms a {
-  padding: 10px 16px;
-  border: 1px solid #286da3;
-  border-radius: 20px;
-  background: #0c2b53;
+.info .price{
+color:#7be7ff;
+font-weight:bold;
+font-size:16px;
 }
 
-footer {
-  text-align: center;
-  color: #9ab9d7;
-  font-size: 12px;
-  padding: 35px 0;
+.info .profit{
+color:#72e6ac;
+font-weight:bold;
 }
 
-@media(min-width:750px) {
-  .products {
-    grid-template-columns: 1fr 1fr;
-  }
+.posicao{
+color:#ffd36a;
+font-weight:bold;
+font-size:13px;
+margin-bottom:8px;
 }
 
-@media(max-width:360px) {
-  .photo {
-    width: 85px;
-    min-width: 85px;
-    height: 110px;
-  }
+.source{
+font-size:12px;
+color:#70dfff;
+display:inline-block;
+text-decoration:none;
+margin-top:9px;
+}
 
-  .product {
-    padding: 10px;
-    gap: 9px;
-  }
+.product .source{
+padding:9px 13px;
+border:1px solid #43bdff;
+border-radius:22px;
+background:#104479;
+font-weight:bold;
+}
+
+.platforms{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.platforms a{
+padding:10px 16px;
+border:1px solid #286da3;
+border-radius:20px;
+background:#0c2b53;
+}
+
+footer{
+text-align:center;
+color:#9ab9d7;
+font-size:12px;
+padding:35px 0;
+}
+
+[hidden]{
+display:none!important;
+}
+
+@media(min-width:750px){
+.products{
+grid-template-columns:1fr 1fr;
+}
+.cx-ranking-menu{
+grid-template-columns:1fr 1fr;
+}
+}
+
+@media(max-width:360px){
+.photo{
+width:85px;
+min-width:85px;
+height:110px;
+}
+.product{
+padding:10px;
+gap:9px;
+}
 }
 </style>
 </head>
@@ -354,9 +402,13 @@ para impressão 3D</p>
 <main>
 
 <nav>
-<a href="index.html">← Voltar ao início</a>
+<a href="index.html">
+← Voltar ao início
+</a>
 <a href="index.html#cx-calculadora"
-class="active">Calculadora</a>
+class="active">
+Calculadora
+</a>
 </nav>
 
 <div class="summary">
@@ -367,11 +419,61 @@ class="active">Calculadora</a>
 
 <div class="metric">
 <strong id="total-plataformas">0</strong>
-<span>Plataformas encontradas</span>
+<span>Lojas e fontes encontradas</span>
 </div>
 </div>
 
-<h2>Produtos em destaque</h2>
+<section class="cx-ranking">
+
+<h2>Ranking de Mercado 3D</h2>
+
+<div class="cx-ranking-menu">
+
+<button data-modo="todos">
+▦ Todos os produtos
+</button>
+
+<button data-modo="mais-vendidos">
+🏆 Mais vendidos
+</button>
+
+<button data-modo="tendencias">
+🔥 Produtos em tendência
+</button>
+
+<button data-modo="avaliados">
+⭐ Mais avaliados
+</button>
+
+<button data-modo="lucro">
+📈 Oportunidades de lucro
+</button>
+
+<button data-modo="tiktok">
+♪ TikTok Shop
+</button>
+
+</div>
+
+<p class="cx-ranking-status"
+id="cx-ranking-status"
+role="status">
+Carregando informações...
+</p>
+
+<a id="cx-tiktok-link"
+href="https://seller-br.tiktok.com/"
+target="_blank"
+rel="noopener noreferrer"
+hidden>
+Consultar central do TikTok Shop →
+</a>
+
+</section>
+
+<h2 id="titulo-produtos">
+Produtos em destaque
+</h2>
 
 <p class="notice" id="status"
 role="status">
@@ -385,7 +487,7 @@ placeholder="Pesquisar produto...">
 <select id="plataforma"
 aria-label="Filtrar plataforma">
 <option value="">
-Todas as plataformas
+Todas as lojas e plataformas
 </option>
 </select>
 
@@ -396,29 +498,37 @@ aria-label="Filtrar região">
 <option>Internacional</option>
 </select>
 
-<div class="products" id="produtos">
-</div>
+<div class="products" id="produtos"></div>
 
 <h2>Plataformas de pesquisa</h2>
 
 <div class="platforms">
-<a class="source"
-href="https://shopee.com.br/">Shopee</a>
 
 <a class="source"
-href="https://www.tiktok.com/">
-TikTok Shop</a>
+href="https://shopee.com.br/">
+Shopee
+</a>
+
+<a class="source"
+href="https://seller-br.tiktok.com/">
+TikTok Shop
+</a>
 
 <a class="source"
 href="https://www.mercadolivre.com.br/">
-Mercado Livre</a>
+Mercado Livre
+</a>
 
 <a class="source"
-href="https://www.etsy.com/">Etsy</a>
+href="https://www.etsy.com/">
+Etsy
+</a>
 
 <a class="source"
 href="https://www.amazon.com.br/">
-Amazon</a>
+Amazon
+</a>
+
 </div>
 
 <footer>
@@ -428,619 +538,348 @@ CAIXETA 3D • Radar de Mercado
 </main>
 
 <script>
-const el = id => document.getElementById(id);
+const el=id=>document.getElementById(id);
 
-let dados = [];
+let dados=[];
+let carregado=false;
+let falhou=false;
+let modo='todos';
 
-function texto(tag, value, classe) {
-  const node = document.createElement(tag);
-  node.textContent = value;
-  if (classe) node.className = classe;
-  return node;
+const botoes=document.querySelectorAll(
+'.cx-ranking button'
+);
+
+function texto(tag,value,classe){
+const node=document.createElement(tag);
+node.textContent=value;
+if(classe)node.className=classe;
+return node;
 }
 
-function render() {
-  el('produtos').replaceChildren();
-
-  const lista = dados.filter(p =>
-    String(p.nome).toLowerCase().includes(
-      el('busca').value.toLowerCase()
-    ) &&
-    (!el('plataforma').value ||
-      p.plataforma === el('plataforma').value) &&
-    (!el('regiao').value ||
-      p.regiao === el('regiao').value)
-  );
-
-  lista.forEach(p => {
-    const card = texto('article','','product');
-
-    const placeholder = () =>
-      texto('div','Foto indisponível',
-      'photo placeholder');
-
-    let foto = placeholder();
-
-    if (p.imagem &&
-        /^https:\/\//i.test(p.imagem)) {
-
-      foto = document.createElement('img');
-      foto.className = 'photo';
-      foto.src = p.imagem;
-      foto.alt = p.nome;
-      foto.loading = 'lazy';
-
-      foto.onerror = () =>
-        foto.replaceWith(placeholder());
-    }
-
-    card.appendChild(foto);
-
-    const info = texto('div','','info');
-
-    info.appendChild(
-      texto('span',p.plataforma,'tag')
-    );
-
-    info.appendChild(
-      texto('h3',p.nome)
-    );
-
-    info.appendChild(
-      texto('p',(p.categoria || '') +
-      ' • ' + (p.regiao || ''))
-    );
-
-    info.appendChild(
-      texto('p','Preço: ' +
-      (p.preco || 'Não informado'),'price')
-    );
-
-    info.appendChild(
-      texto('p','Custo: ' +
-      (p.custo || 'A calcular'))
-    );
-
-    info.appendChild(
-      texto('p','Lucro estimado: ' +
-      (p.lucro || 'A calcular'),'profit')
-    );
-
-    info.appendChild(
-      texto('p','Demanda: ' +
-      (p.demanda || 'Não verificada'))
-    );
-
-    if (p.link && /^https:\/\//i.test(p.link)) {
-      const link = texto(
-        'a','Ver anúncio →','source'
-      );
-
-      link.href = p.link;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-
-      info.appendChild(link);
-    }
-
-    card.appendChild(info);
-    el('produtos').appendChild(card);
-  });
-
-  if (!lista.length) {
-    el('produtos').textContent =
-      'Nenhum produto encontrado.';
-  }
+function numero(v){
+return typeof v==='number' &&
+Number.isFinite(v);
 }
 
-['busca','plataforma','regiao'].forEach(id => {
-  el(id).addEventListener('input',render);
-  el(id).addEventListener('change',render);
+function avaliacoes(p){
+if(numero(p.avaliacoes))
+return p.avaliacoes;
+
+const m=String(p.demanda||'')
+.match(/(\d+)\s+avalia/i);
+
+return m?Number(m[1]):null;
+}
+
+function tiktok(p){
+if(/tiktok/i.test(p.plataforma||''))
+return true;
+
+try{
+const u=new URL(p.link);
+return u.hostname==='shop.tiktok.com' ||
+u.hostname.endsWith('.shop.tiktok.com') ||
+(
+(u.hostname==='tiktok.com' ||
+u.hostname.endsWith('.tiktok.com')) &&
+/\/shop\//i.test(u.pathname)
+);
+}catch{
+return false;
+}
+}
+
+function render(){
+
+el('produtos').replaceChildren();
+
+let lista=dados.filter(p=>
+String(p.nome).toLowerCase().includes(
+el('busca').value.toLowerCase()
+)&&
+(!el('plataforma').value ||
+p.plataforma===el('plataforma').value)&&
+(!el('regiao').value ||
+p.regiao===el('regiao').value)
+);
+
+let mensagem='Anúncios encontrados na pesquisa.';
+let titulo='Todos os produtos';
+let ranking=false;
+
+function ordenar(campo){
+lista=lista.filter(p=>numero(campo(p)))
+.sort((a,b)=>campo(b)-campo(a));
+ranking=true;
+}
+
+if(modo==='mais-vendidos'){
+titulo='Mais vendidos';
+ordenar(p=>p.vendas_30d);
+mensagem=lista.length
+?'Ranking por unidades vendidas em 30 dias.'
+:'Sem dados verificáveis de vendas para esta seleção.';
+}
+
+if(modo==='tendencias'){
+titulo='Produtos em tendência';
+ordenar(p=>p.crescimento_vendas_30d_pct);
+mensagem=lista.length
+?'Ranking por crescimento de vendas.'
+:'Aguardando histórico verificável de vendas.';
+}
+
+if(modo==='avaliados'){
+titulo='Mais avaliados';
+ordenar(avaliacoes);
+mensagem=lista.length
+?'Ranking por quantidade de avaliações, não de vendas.'
+:'Nenhuma avaliação disponível para esta seleção.';
+}
+
+if(modo==='lucro'){
+titulo='Oportunidades de lucro';
+ordenar(p=>p.lucro_liquido_brl);
+mensagem=lista.length
+?'Ranking por lucro líquido calculado em reais.'
+:'Aguardando custos e taxas de fabricação e venda.';
+}
+
+if(modo==='tiktok'){
+titulo='TikTok Shop';
+lista=lista.filter(tiktok);
+mensagem=lista.length
+?'Anúncios identificados como TikTok Shop.'
+:'Nenhum anúncio do TikTok Shop nesta seleção.';
+}
+
+if(!carregado){
+mensagem=falhou
+?'Não foi possível carregar a pesquisa.'
+:'Carregando pesquisa de mercado...';
+}
+
+el('titulo-produtos').textContent=titulo;
+
+el('cx-ranking-status').textContent=
+mensagem;
+
+el('cx-tiktok-link').hidden=
+modo!=='tiktok';
+
+botoes.forEach(b=>{
+b.setAttribute('aria-pressed',
+String(b.dataset.modo===modo));
 });
+
+lista.forEach((p,i)=>{
+
+const card=texto('article','','product');
+
+const placeholder=()=>texto(
+'div','Foto indisponível',
+'photo placeholder'
+);
+
+let foto=placeholder();
+
+if(p.imagem &&
+/^https:\/\//i.test(p.imagem)){
+
+foto=document.createElement('img');
+foto.className='photo';
+foto.src=p.imagem;
+foto.alt=p.nome;
+foto.loading='lazy';
+
+foto.onerror=()=>
+foto.replaceWith(placeholder());
+}
+
+card.appendChild(foto);
+
+const info=texto('div','','info');
+
+if(ranking){
+info.appendChild(
+texto('div',(i+1)+'º lugar','posicao')
+);
+}
+
+info.appendChild(
+texto('span',p.plataforma,'tag')
+);
+
+info.appendChild(
+texto('h3',p.nome)
+);
+
+info.appendChild(
+texto('p',(p.categoria||'')+
+' • '+(p.regiao||''))
+);
+
+info.appendChild(
+texto('p','Preço: '+
+(p.preco||'Não informado'),'price')
+);
+
+info.appendChild(
+texto('p','Custo: '+
+(p.custo||'A calcular'))
+);
+
+const lucro=numero(p.lucro_liquido_brl)
+?p.lucro_liquido_brl.toLocaleString(
+'pt-BR',{style:'currency',currency:'BRL'})
+:(p.lucro||'A calcular');
+
+info.appendChild(
+texto('p','Lucro: '+lucro,'profit')
+);
+
+info.appendChild(
+texto('p','Demanda: '+
+(p.demanda||'Não verificada'))
+);
+
+if(numero(avaliacoes(p))){
+info.appendChild(
+texto('p','Avaliações: '+avaliacoes(p))
+);
+}
+
+if(numero(p.vendas_30d)){
+info.appendChild(
+texto('p','Vendas em 30 dias: '+
+p.vendas_30d)
+);
+}
+
+if(numero(p.crescimento_vendas_30d_pct)){
+info.appendChild(
+texto('p','Crescimento de vendas: '+
+p.crescimento_vendas_30d_pct+'%')
+);
+}
+
+if(p.link && /^https:\/\//i.test(p.link)){
+
+const link=texto(
+'a','Ver anúncio →','source'
+);
+
+link.href=p.link;
+link.target='_blank';
+link.rel='noopener noreferrer';
+
+info.appendChild(link);
+}
+
+card.appendChild(info);
+el('produtos').appendChild(card);
+
+});
+
+if(!lista.length){
+
+el('produtos').textContent=
+falhou
+?'Atualize a página para tentar novamente.'
+:!carregado
+?'Carregando produtos...'
+:'Nenhum produto disponível nesta seleção.';
+
+}
+
+}
+
+botoes.forEach(b=>{
+b.addEventListener('click',()=>{
+modo=b.dataset.modo;
+render();
+});
+});
+
+['busca','plataforma','regiao']
+.forEach(id=>{
+el(id).addEventListener('input',render);
+el(id).addEventListener('change',render);
+});
+
+const inicial=location.hash.slice(1);
+
+if([...botoes].some(
+b=>b.dataset.modo===inicial)){
+modo=inicial;
+}
+
+render();
 
 fetch('mercado.json',{cache:'no-store'})
-.then(r => {
-  if (!r.ok) throw new Error('Falha na leitura');
-  return r.json();
+
+.then(r=>{
+if(!r.ok)
+throw new Error('Falha na leitura');
+return r.json();
 })
-.then(d => {
-  const validos = (d.produtos || []).filter(p =>
-    p.validado === true &&
-    p.nome &&
-    p.plataforma &&
-    p.link
-  );
 
-  dados = validos;
+.then(d=>{
 
-  el('total').textContent = dados.length;
+dados=(d.produtos||[]).filter(p=>
+p.validado===true &&
+p.nome &&
+p.plataforma &&
+p.link
+);
 
-  const plataformas = [...new Set(
-    dados.map(p => p.plataforma)
-  )].sort();
+carregado=true;
 
-  el('total-plataformas').textContent =
-    plataformas.length;
+el('total').textContent=dados.length;
 
-  plataformas.forEach(nome => {
-    const opcao = document.createElement('option');
-    opcao.value = nome;
-    opcao.textContent = nome;
-    el('plataforma').appendChild(opcao);
-  });
+const plataformas=[...new Set(
+dados.map(p=>p.plataforma)
+)].sort();
 
-  el('status').textContent =
-    'Última atualização: ' +
-    (d.atualizacao ||
-     d.atualizado ||
-     'Não informada') +
-    ' • Vendas não verificadas.';
+el('total-plataformas').textContent=
+plataformas.length;
 
-  render();
-})
-.catch(() => {
-  el('status').textContent =
-    'Não foi possível carregar os dados. ' +
-    'Atualize a página e tente novamente.';
+plataformas.forEach(nome=>{
 
-  render();
+const opcao=document.createElement(
+'option'
+);
+
+opcao.value=nome;
+opcao.textContent=nome;
+
+el('plataforma').appendChild(opcao);
+
 });
-</script>
 
-<style>
-.cx-ranking {
-  margin: 22px 0;
-  padding: 16px;
-  border: 1px solid #287db3;
-  border-radius: 18px;
-  background: #09264a;
-}
-.cx-ranking h2 {
-  margin: 0 0 16px;
-  color: #72dfff;
-}
-.cx-ranking-menu {
-  display: grid;
-  gap: 10px;
-}
-.cx-ranking button {
-  width: 100%;
-  padding: 15px;
-  text-align: left;
-  border: 1px solid #43bdff;
-  border-radius: 14px;
-  background: linear-gradient(
-    180deg,#164c82,#09254d
-  );
-  color: white;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-}
-.cx-ranking button[aria-pressed="true"] {
-  background: linear-gradient(
-    180deg,#079cf4,#06438e
-  );
-  box-shadow: 0 0 15px #008cff88;
-}
-.cx-ranking-status {
-  color: #bce5ff;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.cx-ranking a {
-  color: #72dfff;
-}
-</style>
+el('status').textContent=
+'Última atualização: '+
+(d.atualizacao||
+d.atualizado||
+'Não informada')+
+' • Vendas não verificadas para todos os anúncios.';
 
-<script>
-(function () {
-  const painel = document.createElement('section');
-  painel.className = 'cx-ranking';
+render();
 
-  painel.innerHTML = `
-    <h2>Ranking de Mercado 3D</h2>
+})
 
-    <div class="cx-ranking-menu">
-      <button data-modo="todos">
-        Todos os produtos
-      </button>
-      <button data-modo="mais-vendidos">
-        🏆 Mais vendidos
-      </button>
-      <button data-modo="tendencias">
-        🔥 Produtos em tendência
-      </button>
-      <button data-modo="avaliados">
-        ⭐ Mais avaliados
-      </button>
-      <button data-modo="lucro">
-        📈 Oportunidades de lucro
-      </button>
-      <button data-modo="tiktok">
-        ♪ TikTok Shop
-      </button>
-    </div>
+.catch(()=>{
 
-    <p class="cx-ranking-status"
-       id="cx-ranking-status"
-       role="status"></p>
+falhou=true;
 
-    <a id="cx-tiktok-link"
-       href="https://seller-br.tiktok.com/"
-       target="_blank"
-       rel="noopener noreferrer"
-       hidden>
-       Consultar central do TikTok Shop
-    </a>
-  `;
+el('status').textContent=
+'Não foi possível carregar os dados. '+
+'Atualize a página e tente novamente.';
 
-  const resumo = document.querySelector('.summary');
-  resumo.after(painel);
+render();
 
-  const botoes = painel.querySelectorAll('button');
-  const originalRender = render;
+});
 
-  let modo = 'todos';
-
-  function numero(v) {
-    return typeof v === 'number' &&
-      Number.isFinite(v);
-  }
-
-  function avaliacoes(p) {
-    if (numero(p.avaliacoes)) {
-      return p.avaliacoes;
-    }
-
-    const m = String(p.demanda || '')
-      .match(/(\d+)\s+avalia/i);
-
-    return m ? Number(m[1]) : null;
-  }
-
-  function tiktok(p) {
-    if (/tiktok/i.test(p.plataforma || '')) {
-      return true;
-    }
-
-    try {
-      const u = new URL(p.link);
-      return u.hostname === 'shop.tiktok.com' ||
-        u.hostname.endsWith('.shop.tiktok.com') ||
-        (
-          (u.hostname === 'tiktok.com' ||
-           u.hostname.endsWith('.tiktok.com')) &&
-          /\/shop\//i.test(u.pathname)
-        );
-    } catch {
-      return false;
-    }
-  }
-
-  render = function () {
-    const todos = dados;
-    let lista = [...todos];
-
-    let mensagem =
-      'Exibindo anúncios encontrados na pesquisa.';
-
-    function ordenar(campo) {
-      lista = lista.filter(p =>
-        numero(campo(p))
-      ).sort((a,b) => campo(b) - campo(a));
-    }
-
-    if (modo === 'mais-vendidos') {
-      ordenar(p => p.vendas_30d);
-      mensagem = lista.length
-        ? 'Ranking por unidades vendidas em 30 dias.'
-        : 'Aguardando dados verificáveis de vendas.';
-    }
-
-    if (modo === 'tendencias') {
-      ordenar(p => p.crescimento_vendas_30d_pct);
-      mensagem = lista.length
-        ? 'Ranking por crescimento de vendas.'
-        : 'Aguardando histórico para medir tendências.';
-    }
-
-    if (modo === 'avaliados') {
-      ordenar(avaliacoes);
-      mensagem = lista.length
-        ? 'Ordem por quantidade de avaliações.'
-        : 'Nenhuma avaliação disponível na pesquisa.';
-    }
-
-    if (modo === 'lucro') {
-      ordenar(p => p.lucro_liquido_brl);
-      mensagem = lista.length
-        ? 'Ranking por lucro líquido calculado em reais.'
-        : 'Aguardando custos e taxas de fabricação e venda.';
-    }
-
-    if (modo === 'tiktok') {
-      lista = lista.filter(tiktok);
-      mensagem = lista.length
-        ? 'Anúncios identificados como TikTok Shop.'
-        : 'Nenhum anúncio do TikTok Shop na pesquisa atual.';
-    }
-
-    dados = lista;
-
-    try {
-      originalRender();
-    } finally {
-      dados = todos;
-    }
-
-    document.getElementById(
-      'cx-ranking-status'
-    ).textContent = mensagem;
-
-    document.getElementById(
-      'cx-tiktok-link'
-    ).hidden = modo !== 'tiktok';
-
-    botoes.forEach(b => {
-      b.setAttribute(
-        'aria-pressed',
-        String(b.dataset.modo === modo)
-      );
-    });
-  };
-
-  botoes.forEach(b => {
-    b.addEventListener('click', () => {
-      modo = b.dataset.modo;
-      render();
-    });
-  });
-
-  ['busca','plataforma','regiao'].forEach(id => {
-    const campo = document.getElementById(id);
-    campo.addEventListener('input', () => render());
-    campo.addEventListener('change', () => render());
-  });
-
-  const inicial = location.hash.slice(1);
-
-  if ([...botoes].some(
-    b => b.dataset.modo === inicial
-  )) {
-    modo = inicial;
-  }
-
-  render();
-})();
-</script>
-
-<style>
-.cx-ranking {
-  margin: 22px 0;
-  padding: 16px;
-  border: 1px solid #287db3;
-  border-radius: 18px;
-  background: #09264a;
-}
-.cx-ranking h2 {
-  margin: 0 0 16px;
-  color: #72dfff;
-}
-.cx-ranking-menu {
-  display: grid;
-  gap: 10px;
-}
-.cx-ranking button {
-  width: 100%;
-  padding: 15px;
-  text-align: left;
-  border: 1px solid #43bdff;
-  border-radius: 14px;
-  background: linear-gradient(
-    180deg,#164c82,#09254d
-  );
-  color: white;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-}
-.cx-ranking button[aria-pressed="true"] {
-  background: linear-gradient(
-    180deg,#079cf4,#06438e
-  );
-  box-shadow: 0 0 15px #008cff88;
-}
-.cx-ranking-status {
-  color: #bce5ff;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.cx-ranking a {
-  color: #72dfff;
-}
-</style>
-
-<script>
-(function () {
-  const painel = document.createElement('section');
-  painel.className = 'cx-ranking';
-
-  painel.innerHTML = `
-    <h2>Ranking de Mercado 3D</h2>
-
-    <div class="cx-ranking-menu">
-      <button data-modo="todos">
-        Todos os produtos
-      </button>
-      <button data-modo="mais-vendidos">
-        🏆 Mais vendidos
-      </button>
-      <button data-modo="tendencias">
-        🔥 Produtos em tendência
-      </button>
-      <button data-modo="avaliados">
-        ⭐ Mais avaliados
-      </button>
-      <button data-modo="lucro">
-        📈 Oportunidades de lucro
-      </button>
-      <button data-modo="tiktok">
-        ♪ TikTok Shop
-      </button>
-    </div>
-
-    <p class="cx-ranking-status"
-       id="cx-ranking-status"
-       role="status"></p>
-
-    <a id="cx-tiktok-link"
-       href="https://seller-br.tiktok.com/"
-       target="_blank"
-       rel="noopener noreferrer"
-       hidden>
-       Consultar central do TikTok Shop
-    </a>
-  `;
-
-  const resumo = document.querySelector('.summary');
-  resumo.after(painel);
-
-  const botoes = painel.querySelectorAll('button');
-  const originalRender = render;
-
-  let modo = 'todos';
-
-  function numero(v) {
-    return typeof v === 'number' &&
-      Number.isFinite(v);
-  }
-
-  function avaliacoes(p) {
-    if (numero(p.avaliacoes)) {
-      return p.avaliacoes;
-    }
-
-    const m = String(p.demanda || '')
-      .match(/(\d+)\s+avalia/i);
-
-    return m ? Number(m[1]) : null;
-  }
-
-  function tiktok(p) {
-    if (/tiktok/i.test(p.plataforma || '')) {
-      return true;
-    }
-
-    try {
-      const u = new URL(p.link);
-      return u.hostname === 'shop.tiktok.com' ||
-        u.hostname.endsWith('.shop.tiktok.com') ||
-        (
-          (u.hostname === 'tiktok.com' ||
-           u.hostname.endsWith('.tiktok.com')) &&
-          /\/shop\//i.test(u.pathname)
-        );
-    } catch {
-      return false;
-    }
-  }
-
-  render = function () {
-    const todos = dados;
-    let lista = [...todos];
-
-    let mensagem =
-      'Exibindo anúncios encontrados na pesquisa.';
-
-    function ordenar(campo) {
-      lista = lista.filter(p =>
-        numero(campo(p))
-      ).sort((a,b) => campo(b) - campo(a));
-    }
-
-    if (modo === 'mais-vendidos') {
-      ordenar(p => p.vendas_30d);
-      mensagem = lista.length
-        ? 'Ranking por unidades vendidas em 30 dias.'
-        : 'Aguardando dados verificáveis de vendas.';
-    }
-
-    if (modo === 'tendencias') {
-      ordenar(p => p.crescimento_vendas_30d_pct);
-      mensagem = lista.length
-        ? 'Ranking por crescimento de vendas.'
-        : 'Aguardando histórico para medir tendências.';
-    }
-
-    if (modo === 'avaliados') {
-      ordenar(avaliacoes);
-      mensagem = lista.length
-        ? 'Ordem por quantidade de avaliações.'
-        : 'Nenhuma avaliação disponível na pesquisa.';
-    }
-
-    if (modo === 'lucro') {
-      ordenar(p => p.lucro_liquido_brl);
-      mensagem = lista.length
-        ? 'Ranking por lucro líquido calculado em reais.'
-        : 'Aguardando custos e taxas de fabricação e venda.';
-    }
-
-    if (modo === 'tiktok') {
-      lista = lista.filter(tiktok);
-      mensagem = lista.length
-        ? 'Anúncios identificados como TikTok Shop.'
-        : 'Nenhum anúncio do TikTok Shop na pesquisa atual.';
-    }
-
-    dados = lista;
-
-    try {
-      originalRender();
-    } finally {
-      dados = todos;
-    }
-
-    document.getElementById(
-      'cx-ranking-status'
-    ).textContent = mensagem;
-
-    document.getElementById(
-      'cx-tiktok-link'
-    ).hidden = modo !== 'tiktok';
-
-    botoes.forEach(b => {
-      b.setAttribute(
-        'aria-pressed',
-        String(b.dataset.modo === modo)
-      );
-    });
-  };
-
-  botoes.forEach(b => {
-    b.addEventListener('click', () => {
-      modo = b.dataset.modo;
-      render();
-    });
-  });
-
-  ['busca','plataforma','regiao'].forEach(id => {
-    const campo = document.getElementById(id);
-    campo.addEventListener('input', () => render());
-    campo.addEventListener('change', () => render());
-  });
-
-  const inicial = location.hash.slice(1);
-
-  if ([...botoes].some(
-    b => b.dataset.modo === inicial
-  )) {
-    modo = inicial;
-  }
-
-  render();
-})();
 </script>
 
 </body>
